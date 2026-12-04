@@ -1,0 +1,46 @@
+name: Build release asset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build portable launcher zip
+    runs-on: windows-latest
+
+    steps:
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Download corresponding source
+        shell: pwsh
+        run: |
+          $url = "https://github.com/${{ github.repository }}/releases/download/v1.0.0/IranianLauncher-v1.0.0-source.zip"
+          Invoke-WebRequest -Uri $url -OutFile source.zip
+          Expand-Archive source.zip -DestinationPath source -Force
+          Get-ChildItem source | Select-Object Name
+
+      - name: Publish (self-contained, single-file)
+        shell: pwsh
+        run: |
+          dotnet publish source/src/AmericasLauncher/IranianLauncher.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none `
+            -o publish
+          Compress-Archive -Path publish/* -DestinationPath IranianLauncher-v1.0.0-win-x64.zip -Force
+          Get-Item IranianLauncher-v1.0.0-win-x64.zip | Select-Object Name, Length
+
+      - name: Upload to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v1.0.0 IranianLauncher-v1.0.0-win-x64.zip --clobber --repo ${{ github.repository }}
