@@ -1,5 +1,9 @@
 # Iranian Launcher
 
+[![Latest release](https://img.shields.io/github/v/release/mehrsamhorizon/IranianLauncher?style=flat-square&color=FF4D6D)](https://github.com/mehrsamhorizon/IranianLauncher/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-FFB347?style=flat-square)](LICENSE)
+[![Platform: Windows 10/11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2DE2C5?style=flat-square)](#requirements)
+
 A cinematic, GTA VI-inspired Persian launcher for Xbox Series X|S (GDK) compatibility layers on Windows. It installs, builds, updates and launches community runners, with live port progress, in-app update notifications and estimated FPS for your own hardware.
 
 Iranian Launcher is a GPL-3.0 fork of [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) by isaac-btw. See [Credits](#credits).
